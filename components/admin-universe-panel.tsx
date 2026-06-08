@@ -49,9 +49,10 @@ interface ImageUploadProps {
   label: string
   placeholder?: string
   accept?: string
+  mediaType?: "image" | "video"
 }
 
-function ImageUploadField({ value, onChange, label, placeholder = "https://...", accept = "image/*" }: ImageUploadProps) {
+function ImageUploadField({ value, onChange, label, placeholder = "https://...", accept = "image/*", mediaType = "image" }: ImageUploadProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isUploading, setIsUploading] = useState(false)
 
@@ -77,7 +78,11 @@ function ImageUploadField({ value, onChange, label, placeholder = "https://...",
         {/* Preview */}
         {value && (
           <div className="relative w-full h-32 rounded-lg overflow-hidden bg-white/5 border border-white/10">
-            <img src={value} alt="Preview" className="w-full h-full object-cover" />
+            {mediaType === "video" ? (
+              <video src={value} controls className="w-full h-full object-cover" />
+            ) : (
+              <img src={value} alt="Preview" className="w-full h-full object-cover" />
+            )}
             <button 
               onClick={() => onChange("")}
               className="absolute top-2 right-2 w-6 h-6 bg-red-500/80 rounded-full flex items-center justify-center hover:bg-red-500 transition-colors"
@@ -1028,16 +1033,16 @@ export default function AdminUniversePanel() {
                       </select>
                     </div>
                   </div>
-                  <div>
-                    <label className="block text-white/50 text-[10px] tracking-wider mb-2">URL DEL VIDEO (YouTube, Vimeo, etc.)</label>
-                    <input
-                      type="text"
+                  {backstageForm.type !== "image" && (
+                    <ImageUploadField
+                      label="VIDEO (URL o archivo local)"
                       value={backstageForm.videoUrl || ""}
-                      onChange={(e) => setBackstageForm(prev => ({ ...prev, videoUrl: e.target.value }))}
-                      className="w-full bg-white/5 border border-white/20 rounded-lg py-2.5 px-3 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-purple-500/50"
+                      onChange={(value) => setBackstageForm(prev => ({ ...prev, videoUrl: value }))}
                       placeholder="https://youtube.com/watch?v=..."
+                      accept="video/*"
+                      mediaType="video"
                     />
-                  </div>
+                  )}
                   <ImageUploadField
                     label="IMAGEN DE PORTADA"
                     value={backstageForm.image || ""}
