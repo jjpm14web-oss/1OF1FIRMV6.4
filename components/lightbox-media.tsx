@@ -41,6 +41,8 @@ export function LightboxMedia({ type, src, alt = "" }: LightboxMediaProps) {
       <video
         src={playable}
         controls
+        controlsList="nodownload"
+        onContextMenu={(e) => e.preventDefault()}
         autoPlay
         playsInline
         className="max-w-full max-h-[85vh] object-contain rounded-lg"
