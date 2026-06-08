@@ -134,10 +134,17 @@ export default function CampDetail({ onNavigate }: CampDetailProps) {
               <span className="text-xs md:text-sm tracking-[0.3em] font-bold">SOLD OUT</span>
             </div>
           ) : (
-            <button className="w-full border border-amber-500 text-amber-500 py-3 md:py-4 flex items-center justify-center gap-3 md:gap-4 hover:bg-amber-500 hover:text-black transition-all duration-300 group">
+            <a
+              href={`https://wa.me/573003676521?text=${encodeURIComponent(
+                "Hi! I'm interested in applying for the CAM camp. Could you share more details about availability and how to secure my spot?"
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full border border-amber-500 text-amber-500 py-3 md:py-4 flex items-center justify-center gap-3 md:gap-4 hover:bg-amber-500 hover:text-black transition-all duration-300 group"
+            >
               <span className="text-xs md:text-sm tracking-[0.3em]">APPLY NOW</span>
               <ArrowRight className="w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </a>
           )}
         </div>
       </section>
