@@ -287,19 +287,26 @@ export default function GoldenBackstageDetail({ onNavigate }: GoldenBackstageDet
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
-              {lightboxItems[currentIndex]?.type === 'video' && lightboxItems[currentIndex]?.videoSrc ? (
-                (() => {
-                  const videoSrc = lightboxItems[currentIndex]!.videoSrc!
-                  const isEmbed = /youtube\.com|youtu\.be|vimeo\.com/i.test(videoSrc)
+              {(() => {
+                const current = lightboxItems[currentIndex]
+                // Determine a playable video source: prefer explicit videoSrc,
+                // otherwise fall back to the main src if it is itself a video file.
+                const isVideoFile = (url?: string) =>
+                  !!url && (/^data:video\//i.test(url) || /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(url))
+                const playableSrc =
+                  current?.videoSrc || (isVideoFile(current?.src) ? current?.src : undefined)
+
+                if (playableSrc) {
+                  const isEmbed = /youtube\.com|youtu\.be|vimeo\.com/i.test(playableSrc)
                   if (isEmbed) {
-                    const embedUrl = videoSrc
+                    const embedUrl = playableSrc
                       .replace("watch?v=", "embed/")
                       .replace("youtu.be/", "www.youtube.com/embed/")
                       .replace("vimeo.com/", "player.vimeo.com/video/")
                     return (
                       <iframe
                         src={embedUrl}
-                        title={lightboxItems[currentIndex]?.title || 'Video'}
+                        title={current?.title || 'Video'}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         className="w-[90vw] max-w-3xl aspect-video rounded-lg"
@@ -308,30 +315,23 @@ export default function GoldenBackstageDetail({ onNavigate }: GoldenBackstageDet
                   }
                   return (
                     <video
-                      src={videoSrc}
+                      src={playableSrc}
                       controls
                       autoPlay
-                      poster={lightboxItems[currentIndex]?.src}
+                      poster={isVideoFile(current?.src) ? undefined : current?.src}
                       className="max-w-full max-h-[75vh] object-contain rounded-lg"
                     />
                   )
-                })()
-              ) : (
-                <>
+                }
+
+                return (
                   <img
-                    src={lightboxItems[currentIndex]?.src}
-                    alt={lightboxItems[currentIndex]?.title || 'Gallery image'}
+                    src={current?.src}
+                    alt={current?.title || 'Gallery image'}
                     className="max-w-full max-h-[75vh] object-contain rounded-lg"
                   />
-                  {lightboxItems[currentIndex]?.type === 'video' && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <button className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-amber-500 flex items-center justify-center text-amber-500 hover:bg-amber-500 hover:text-black transition-all bg-black/50">
-                        <Play className="w-6 h-6 md:w-8 md:h-8 ml-1" fill="currentColor" />
-                      </button>
-                    </div>
-                  )}
-                </>
-              )}
+                )
+              })()}
             </div>
             
             {/* Caption */}
