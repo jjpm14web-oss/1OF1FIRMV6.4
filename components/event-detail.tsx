@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Calendar, MapPin, Clock, Play, Menu as MenuIcon, ArrowLeft, ChevronDown, ChevronUp, X, ChevronLeft, ChevronRight } from "lucide-react"
 import HamburgerMenu from "./hamburger-menu"
 import TicketSelectorModal from "./ticket-selector-modal"
+import { LightboxMedia } from "./lightbox-media"
 import { useEventById } from "@/lib/events-store"
 import { useAfterMovieMedia } from "@/lib/aftermovie-store"
 
@@ -406,10 +407,10 @@ export default function EventDetail({ onNavigate }: EventDetailProps) {
             <ChevronLeft className="w-8 h-8 md:w-10 md:h-10" />
           </button>
           <div onClick={(e) => e.stopPropagation()} className="max-w-[90vw] max-h-[85vh]">
-            <img
-              src={galleryMedia[currentMediaIndex].src.replace("w=400", "w=1200")}
+            <LightboxMedia
+              type={galleryMedia[currentMediaIndex].type}
+              src={galleryMedia[currentMediaIndex].src}
               alt={galleryMedia[currentMediaIndex].alt}
-              className="max-w-full max-h-[85vh] object-contain"
             />
           </div>
           <button
