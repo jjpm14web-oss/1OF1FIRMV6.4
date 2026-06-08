@@ -62,3 +62,37 @@ export function LightboxMedia({ type, src, alt = "" }: LightboxMediaProps) {
     />
   )
 }
+
+interface LightboxThumbnailProps {
+  type: string
+  src: string
+  alt?: string
+  className?: string
+}
+
+// Thumbnail preview used in gallery grids. When the source is a local/uploaded
+// video file, render a <video> (which shows the first frame as a preview)
+// instead of an <img>, which would appear broken for video files.
+export function LightboxThumbnail({ type, src, alt = "", className = "" }: LightboxThumbnailProps) {
+  const treatAsVideoFile = isVideoFile(src)
+
+  if (treatAsVideoFile) {
+    return (
+      <video
+        src={`${src}#t=0.1`}
+        muted
+        playsInline
+        preload="metadata"
+        className={className}
+      />
+    )
+  }
+
+  return (
+    <img
+      src={src || "/placeholder.svg"}
+      alt={alt}
+      className={className}
+    />
+  )
+}

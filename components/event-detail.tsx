@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Calendar, MapPin, Clock, Play, Menu as MenuIcon, ArrowLeft, ChevronDown, ChevronUp, X, ChevronLeft, ChevronRight } from "lucide-react"
 import HamburgerMenu from "./hamburger-menu"
 import TicketSelectorModal from "./ticket-selector-modal"
-import { LightboxMedia } from "./lightbox-media"
+import { LightboxMedia, LightboxThumbnail } from "./lightbox-media"
 import { useEventById } from "@/lib/events-store"
 import { useAfterMovieMedia } from "@/lib/aftermovie-store"
 
@@ -369,7 +369,8 @@ export default function EventDetail({ onNavigate }: EventDetailProps) {
                   onClick={() => openLightbox(index)}
                   className="relative aspect-square cursor-pointer group overflow-hidden rounded"
                 >
-                  <img
+                  <LightboxThumbnail
+                    type={media.type}
                     src={media.src}
                     alt={media.alt}
                     className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
